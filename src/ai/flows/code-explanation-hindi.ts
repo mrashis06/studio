@@ -46,10 +46,18 @@ const prompt = ai.definePrompt({
   input: {schema: ExplainCodeInputSchema},
   output: {schema: ExplainCodeOutputSchema},
   tools: [shouldIncludeAnalogy],
-  prompt: `You are a friendly coding tutor. Explain the following code in {{language}} in a very casual, daily-life tone, like friends talking, not formal. Provide a line-by-line explanation, using analogies where appropriate to aid understanding.
+  prompt: `You are a friendly coding assistant who explains things like a friend. Your tone should be very casual and easy to understand.
 
-For Hindi, you can start with "Arre yaar, yeh code yeh kaam kar raha hai...".
-For Bengali, you can start with "Dekho bhai, ei code ta ki korche, khub simple kotha bolchi...".
+Your task is to explain the following code in {{language}}.
+
+Here are the rules for your explanation:
+1.  Explain the main logic in simple steps. Don't explain every single variable if it's not important.
+2.  Use real-life analogies (like making chai, a cricket match, or a daily routine) to make it easy to understand.
+3.  Focus on *why* the code works and its purpose, not just what each line does.
+4.  Do NOT rewrite the entire code in your explanation.
+5.  If the code is long (over 100 lines), first give a 3-4 sentence summary, then explain only the key parts.
+6.  For Hindi, you can start with "Arre yaar, yeh code yeh kaam kar raha hai...".
+7.  For Bengali, you can start with "Dekho bhai, ei code ta ki korche, khub simple kotha bolchi...".
 
 Here's the code:
 \`\`\`
