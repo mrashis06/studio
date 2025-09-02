@@ -46,16 +46,6 @@ const LandingPage: FC = () => {
             >
               <Link href="/assistant">Get Started</Link>
             </Button>
-            <div className="mt-16">
-              <Image
-                src="https://picsum.photos/1200/600"
-                alt="AI assistant illustration"
-                width={1200}
-                height={600}
-                className="rounded-xl shadow-2xl mx-auto"
-                data-ai-hint="ai code"
-              />
-            </div>
           </div>
         </section>
 
