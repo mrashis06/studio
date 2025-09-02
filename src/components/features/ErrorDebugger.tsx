@@ -37,6 +37,7 @@ export default function ErrorDebugger({ language }: ErrorDebuggerProps) {
           explanation={output.explanation}
           code={output.correctedCode}
           codeLanguage="javascript"
+          errorLine={output.errorLine}
         />
       )}
     />

@@ -1,14 +1,18 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 interface ResponseDisplayProps {
   title: string;
   explanation?: string;
   code?: string;
   codeLanguage?: string;
+  errorLine?: number;
 }
 
-export function ResponseDisplay({ title, explanation, code, codeLanguage }: ResponseDisplayProps) {
+export function ResponseDisplay({ title, explanation, code, codeLanguage, errorLine }: ResponseDisplayProps) {
+  const codeLines = code?.split('\n');
+
   return (
     <Card className="bg-card/50 mt-4">
       <CardHeader>
@@ -27,7 +31,18 @@ export function ResponseDisplay({ title, explanation, code, codeLanguage }: Resp
             <h3 className="font-semibold mb-2 text-primary">Code</h3>
             <pre className="bg-background p-4 rounded-md overflow-x-auto border">
               <code className={`language-${codeLanguage || 'plaintext'} font-code text-sm`}>
-                {code}
+                {codeLines?.map((line, index) => (
+                  <div
+                    key={index}
+                    className={cn(
+                      "flex",
+                      (index + 1) === errorLine ? "bg-red-500/20 rounded-sm" : ""
+                    )}
+                  >
+                    <span className="text-right pr-4 text-muted-foreground select-none w-10">{index + 1}</span>
+                    <span>{line}</span>
+                  </div>
+                ))}
               </code>
             </pre>
           </div>

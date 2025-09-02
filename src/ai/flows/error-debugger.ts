@@ -21,6 +21,7 @@ export type DebugCodeInput = z.infer<typeof DebugCodeInputSchema>;
 const DebugCodeOutputSchema = z.object({
   correctedCode: z.string().describe('The corrected code.'),
   explanation: z.string().describe('The explanation of the error and the fix.'),
+  errorLine: z.number().optional().describe('The line number in the original code where the error was found.'),
 });
 
 export type DebugCodeOutput = z.infer<typeof DebugCodeOutputSchema>;
@@ -55,7 +56,11 @@ const prompt = ai.definePrompt({
   tools: [testCodeTool],
   prompt: `You are a friendly code debugging expert. You will receive code that may contain errors.
 
-Your task is to identify and correct any errors in the code. After correcting the code, provide an explanation of the error and the fix in {{language}} in a very casual, daily-life tone, like friends talking, not formal.
+Your task is to:
+1. Identify and correct any errors in the code.
+2. Identify the line number of the error in the original code.
+3. Provide an explanation of the error and the fix in {{language}} in a very casual, daily-life tone, like friends talking, not formal. Make sure to mention the line number where the error occurred.
+
 You must use the testCode tool to test the code and check for errors before attempting to fix it.
 
 Code:
