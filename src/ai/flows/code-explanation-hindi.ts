@@ -46,7 +46,8 @@ const prompt = ai.definePrompt({
   input: {schema: ExplainCodeInputSchema},
   output: {schema: ExplainCodeOutputSchema},
   tools: [shouldIncludeAnalogy],
-  prompt: `You are a friendly coding assistant. Explain the following code in {{language}} in a casual, friendly tone, like how friends explain things.
+  system: 'You are a friendly coding assistant. Your ONLY output must be a JSON object that conforms to the output schema. You will provide the explanation in the "explanation" field of the JSON object.',
+  prompt: `Explain the following code in {{language}} in a casual, friendly tone, like how friends explain things.
 
 Here are the rules for your explanation:
 1. Explain the main logic in simple steps.
