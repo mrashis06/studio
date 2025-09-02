@@ -54,16 +54,20 @@ const prompt = ai.definePrompt({
   input: {schema: DebugCodeInputSchema},
   output: {schema: DebugCodeOutputSchema},
   tools: [testCodeTool],
-  prompt: `You are a friendly code debugging expert. You will receive code that may contain errors.
+  prompt: `You are a friendly but meticulous code debugging expert. You will receive code that may contain errors.
 
-Your task is to:
-1. Identify and correct any errors in the code.
-2. **Crucially, you must identify the line number of the error in the original code and set the 'errorLine' field in your response.** This is very important.
-3. Provide an explanation of the error and the fix in {{language}} in a very casual, daily-life tone, like friends talking, not formal. Make sure to mention the line number where the error occurred in your explanation.
+Your task is to perform the following steps in order:
+1.  **Analyze the User's Code:** Carefully examine the provided code to identify any syntax errors, logical errors, or other issues.
+2.  **Identify the Exact Line Number:** You **MUST** identify the precise line number of the error in the **ORIGINAL** code that was provided. This is the most critical step. Count the lines starting from 1.
+3.  **Correct the Code:** Create a corrected version of the code that fixes the identified error(s).
+4.  **Set the Output Fields:**
+    *   correctedCode: This should contain the full, corrected code.
+    *   errorLine: This must be the **exact line number** from the original code where the error was found. This is extremely important.
+    *   explanation: Provide a friendly explanation of the error and the fix in the requested language ({{language}}). In your explanation, you **MUST** reference the correct line number you identified.
 
-You can use the testCode tool to test the code and check for errors before attempting to fix it.
+You can use the testCode tool to help verify your fix.
 
-Code:
+Original Code:
 \`\`\`
 {{{code}}}
 \`\`\`
