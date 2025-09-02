@@ -32,8 +32,8 @@ const LandingPage: FC = () => {
           </div>
           <div className="container text-center">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-4">
-              Code <span className="text-gradient">Smarter</span>, Debug{" "}
-              <span className="text-gradient">Faster</span>, Learn{" "}
+              Code <span className="text-gradient">Smarter</span>, <br className="md:hidden" /> Debug{" "}
+              <span className="text-gradient">Faster</span>, <br className="md:hidden" /> Learn{" "}
               <span className="text-gradient">Better</span>
             </h1>
             <p className="max-w-2xl mx-auto text-lg text-muted-foreground mb-8">
