@@ -4,6 +4,7 @@ import { Bug } from "lucide-react";
 import { debugCode, type DebugCodeInput, type DebugCodeOutput } from "@/ai/flows/error-debugger";
 import { FeaturePanel } from "../shared/FeaturePanel";
 import { ResponseDisplay } from "../shared/ResponseDisplay";
+import type { Language } from "../CoderDost";
 
 const sampleCode = `function findMax(numbers) {
   let max = numbers[0];
@@ -15,7 +16,11 @@ const sampleCode = `function findMax(numbers) {
   return max;
 }`;
 
-export default function ErrorDebugger() {
+interface ErrorDebuggerProps {
+    language: Language;
+}
+
+export default function ErrorDebugger({ language }: ErrorDebuggerProps) {
   return (
     <FeaturePanel<DebugCodeInput, DebugCodeOutput>
       title="Debug Error"
@@ -24,7 +29,7 @@ export default function ErrorDebugger() {
       placeHolder="Paste your code with errors here..."
       actionTitle="Debug Code"
       apiFunction={debugCode}
-      inputTransformer={(code) => ({ code })}
+      inputTransformer={(code) => ({ code, language })}
       getSampleCode={() => sampleCode}
       renderOutput={(output) => (
         <ResponseDisplay

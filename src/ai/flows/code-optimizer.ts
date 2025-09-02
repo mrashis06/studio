@@ -1,4 +1,3 @@
-// This file uses server-side code.
 'use server';
 
 /**
@@ -14,7 +13,8 @@ import {z} from 'genkit';
 
 const OptimizeCodeInputSchema = z.object({
   code: z.string().describe('The code to be optimized.'),
-  language: z.string().describe('The programming language of the code.'),
+  codeLanguage: z.string().describe('The programming language of the code.'),
+  language: z.string().describe('The language for the explanation (e.g., English, Hindi, Bengali).'),
   originalComplexity: z.string().optional().describe("The original time complexity of the code, if known."),
 });
 export type OptimizeCodeInput = z.infer<typeof OptimizeCodeInputSchema>;
@@ -49,11 +49,15 @@ const prompt = ai.definePrompt({
   input: {schema: OptimizeCodeInputSchema},
   output: {schema: OptimizeCodeOutputSchema},
   tools: [CheckComplexityTool],
-  prompt: `You are an expert code optimizer. You will receive code, the programming language it is written in, and its original time complexity, if known. You will optimize the code for better time complexity, explain the changes you made and why they improve the time complexity, and state the new time complexity. Use the checkComplexity tool to check the complexity of the new code.
+  prompt: `You are an expert code optimizer. You will receive code, the programming language it is written in, and its original time complexity, if known. You will optimize the code for better time complexity.
+
+Then, you will explain the changes you made and why they improve the time complexity in {{language}} in a very casual, daily-life tone, like friends talking, not formal. 
+
+Finally, state the new time complexity. Use the checkComplexity tool to check the complexity of the new code.
 
 Here is the code to optimize:
-\`\`\`{{{language}}}
-{{{code}}
+\`\`\`{{{codeLanguage}}}
+{{{code}}}
 \`\`\`
 
 {% if originalComplexity %}The original time complexity was: {{{originalComplexity}}}.{% endif %}`,

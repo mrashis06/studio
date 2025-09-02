@@ -4,6 +4,7 @@ import { Rocket } from "lucide-react";
 import { optimizeCode, type OptimizeCodeInput, type OptimizeCodeOutput } from "@/ai/flows/code-optimizer";
 import { FeaturePanel } from "../shared/FeaturePanel";
 import { ResponseDisplay } from "../shared/ResponseDisplay";
+import type { Language } from "../CoderDost";
 
 const sampleCode = `function findDuplicates(array) {
   const duplicates = [];
@@ -17,8 +18,12 @@ const sampleCode = `function findDuplicates(array) {
   return duplicates;
 }`;
 
-export default function CodeOptimizer() {
-  const language = "javascript"; 
+interface CodeOptimizerProps {
+    language: Language;
+}
+
+export default function CodeOptimizer({ language }: CodeOptimizerProps) {
+  const codeLanguage = "javascript"; 
 
   return (
     <FeaturePanel<OptimizeCodeInput, OptimizeCodeOutput>
@@ -28,14 +33,14 @@ export default function CodeOptimizer() {
       placeHolder="Paste your code to optimize here (e.g., a function with O(n²) complexity)..."
       actionTitle="Optimize Code"
       apiFunction={optimizeCode}
-      inputTransformer={(code) => ({ code, language })}
+      inputTransformer={(code) => ({ code, codeLanguage, language })}
       getSampleCode={() => sampleCode}
       renderOutput={(output) => (
         <ResponseDisplay
           title="Optimization Result"
           explanation={`New Time Complexity: ${output.newComplexity}\n\n${output.explanation}`}
           code={output.optimizedCode}
-          codeLanguage={language}
+          codeLanguage={codeLanguage}
         />
       )}
     />

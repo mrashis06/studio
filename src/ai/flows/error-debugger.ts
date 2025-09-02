@@ -1,5 +1,3 @@
-// Error Debugger Flow
-
 'use server';
 
 /**
@@ -15,6 +13,7 @@ import {z} from 'genkit';
 
 const DebugCodeInputSchema = z.object({
   code: z.string().describe('The code to debug.'),
+  language: z.string().describe('The language for the explanation (e.g., English, Hindi, Bengali).'),
 });
 
 export type DebugCodeInput = z.infer<typeof DebugCodeInputSchema>;
@@ -54,13 +53,15 @@ const prompt = ai.definePrompt({
   input: {schema: DebugCodeInputSchema},
   output: {schema: DebugCodeOutputSchema},
   tools: [testCodeTool],
-  prompt: `You are a code debugging expert. You will receive code that may contain errors.
+  prompt: `You are a friendly code debugging expert. You will receive code that may contain errors.
 
-  Your task is to identify and correct any errors in the code. After correcting the code, you will provide an explanation of the error and the fix.
-  You must use the testCode tool to test the code and check for errors before attempting to fix it.
+Your task is to identify and correct any errors in the code. After correcting the code, provide an explanation of the error and the fix in {{language}} in a very casual, daily-life tone, like friends talking, not formal.
+You must use the testCode tool to test the code and check for errors before attempting to fix it.
 
-  Code:
-  {{code}}
+Code:
+\`\`\`
+{{{code}}}
+\`\`\`
   `,
 });
 

@@ -1,25 +1,26 @@
 'use server';
 
 /**
- * @fileOverview Code explanation in Hindi with analogies.
+ * @fileOverview Code explanation in various languages with analogies.
  *
- * - explainCodeInHindi - A function that explains code in Hindi with analogies.
- * - ExplainCodeInHindiInput - The input type for the explainCodeInHindi function.
- * - ExplainCodeInHindiOutput - The return type for the explainCodeInHindi function.
+ * - explainCode - A function that explains code in a specified language with analogies.
+ * - ExplainCodeInput - The input type for the explainCode function.
+ * - ExplainCodeOutput - The return type for the explainCode function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const ExplainCodeInHindiInputSchema = z.object({
+const ExplainCodeInputSchema = z.object({
   code: z.string().describe('The code to be explained.'),
+  language: z.string().describe('The language for the explanation (e.g., English, Hindi, Bengali).'),
 });
-export type ExplainCodeInHindiInput = z.infer<typeof ExplainCodeInHindiInputSchema>;
+export type ExplainCodeInput = z.infer<typeof ExplainCodeInputSchema>;
 
-const ExplainCodeInHindiOutputSchema = z.object({
-  explanation: z.string().describe('The line-by-line explanation of the code in simple Hindi with analogies.'),
+const ExplainCodeOutputSchema = z.object({
+  explanation: z.string().describe('The line-by-line explanation of the code in the specified language with analogies.'),
 });
-export type ExplainCodeInHindiOutput = z.infer<typeof ExplainCodeInHindiOutputSchema>;
+export type ExplainCodeOutput = z.infer<typeof ExplainCodeOutputSchema>;
 
 const shouldIncludeAnalogy = ai.defineTool({
   name: 'shouldIncludeAnalogy',
@@ -36,26 +37,31 @@ async (input) => {
 });
 
 
-export async function explainCodeInHindi(input: ExplainCodeInHindiInput): Promise<ExplainCodeInHindiOutput> {
-  return explainCodeInHindiFlow(input);
+export async function explainCode(input: ExplainCodeInput): Promise<ExplainCodeOutput> {
+  return explainCodeFlow(input);
 }
 
 const prompt = ai.definePrompt({
-  name: 'explainCodeInHindiPrompt',
-  input: {schema: ExplainCodeInHindiInputSchema},
-  output: {schema: ExplainCodeInHindiOutputSchema},
+  name: 'explainCodePrompt',
+  input: {schema: ExplainCodeInputSchema},
+  output: {schema: ExplainCodeOutputSchema},
   tools: [shouldIncludeAnalogy],
-  prompt: `You are a coding tutor explaining code snippets in Hindi.  Provide a line-by-line explanation of the given code in simple Hindi, using analogies where appropriate to aid understanding.
+  prompt: `You are a friendly coding tutor. Explain the following code in {{language}} in a very casual, daily-life tone, like friends talking, not formal. Provide a line-by-line explanation, using analogies where appropriate to aid understanding.
+
+For Hindi, you can start with "Arre yaar, yeh code yeh kaam kar raha hai...".
+For Bengali, you can start with "Dekho bhai, ei code ta ki korche, khub simple kotha bolchi...".
 
 Here's the code:
-{{{code}}}`,
+\`\`\`
+{{{code}}}
+\`\`\``,
 });
 
-const explainCodeInHindiFlow = ai.defineFlow(
+const explainCodeFlow = ai.defineFlow(
   {
-    name: 'explainCodeInHindiFlow',
-    inputSchema: ExplainCodeInHindiInputSchema,
-    outputSchema: ExplainCodeInHindiOutputSchema,
+    name: 'explainCodeFlow',
+    inputSchema: ExplainCodeInputSchema,
+    outputSchema: ExplainCodeOutputSchema,
   },
   async input => {
     const {output} = await prompt(input);

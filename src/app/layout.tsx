@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Coder Dost',
-  description: "The Ultimate Coder's Assistant",
+  title: "The Ultimate Coder's Assistant",
+  description: "Your friendly coding companion",
 };
 
 export default function RootLayout({

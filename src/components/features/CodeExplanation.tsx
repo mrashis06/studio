@@ -1,9 +1,10 @@
 "use client";
 
 import { Lightbulb } from "lucide-react";
-import { explainCodeInHindi, type ExplainCodeInHindiInput, type ExplainCodeInHindiOutput } from "@/ai/flows/code-explanation-hindi";
+import { explainCode, type ExplainCodeInput, type ExplainCodeOutput } from "@/ai/flows/code-explanation-hindi";
 import { FeaturePanel } from "../shared/FeaturePanel";
 import { ResponseDisplay } from "../shared/ResponseDisplay";
+import type { Language } from "../CoderDost";
 
 const sampleCode = `function bubbleSort(arr) {
   let n = arr.length;
@@ -20,20 +21,24 @@ const sampleCode = `function bubbleSort(arr) {
   return arr;
 }`;
 
-export default function CodeExplanation() {
+interface CodeExplanationProps {
+    language: Language;
+}
+
+export default function CodeExplanation({ language }: CodeExplanationProps) {
   return (
-    <FeaturePanel<ExplainCodeInHindiInput, ExplainCodeInHindiOutput>
+    <FeaturePanel<ExplainCodeInput, ExplainCodeOutput>
       title="Explain Code"
-      description="Get a line-by-line explanation of your code in simple Hindi with analogies."
+      description="Get a line-by-line explanation of your code in simple language with analogies."
       icon={<Lightbulb className="h-6 w-6 text-primary" />}
       placeHolder="Paste your code here (e.g., a DSA algorithm)..."
       actionTitle="Explain Code"
-      apiFunction={explainCodeInHindi}
-      inputTransformer={(code) => ({ code })}
+      apiFunction={explainCode}
+      inputTransformer={(code) => ({ code, language })}
       getSampleCode={() => sampleCode}
       renderOutput={(output) => (
         <ResponseDisplay
-          title="Code Explanation (in Hindi)"
+          title="Code Explanation"
           explanation={output.explanation}
         />
       )}
