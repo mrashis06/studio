@@ -31,9 +31,9 @@ const LandingPage: FC = () => {
             <div className="absolute bottom-auto left-auto right-0 top-0 h-[500px] w-[500px] -translate-x-[30%] translate-y-[20%] rounded-full bg-[rgba(109,40,217,0.2)] opacity-50 blur-[80px]"></div>
           </div>
           <div className="container text-center">
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-4">
-              Code <span className="text-gradient">Smarter</span>, <br className="md:hidden" /> Debug{" "}
-              <span className="text-gradient">Faster</span>, <br className="md:hidden" /> Learn{" "}
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+              Code <span className="text-gradient">Smarter</span>, Debug{" "}
+              <span className="text-gradient">Faster</span>, Learn{" "}
               <span className="text-gradient">Better</span>
             </h1>
             <p className="max-w-2xl mx-auto text-lg text-muted-foreground mb-8">
