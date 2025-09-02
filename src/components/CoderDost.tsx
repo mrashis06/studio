@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import Header from "@/components/Header";
 import CodeExplanation from "@/components/features/CodeExplanation";
 import ErrorDebugger from "@/components/features/ErrorDebugger";
 import CodeOptimizer from "@/components/features/CodeOptimizer";
@@ -15,7 +14,7 @@ export default function CoderDost() {
   const [language, setLanguage] = useState<Language>("English");
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen bg-background py-10">
       <main className="flex-grow container mx-auto p-4 md:p-8">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-2 text-foreground">
           The Ultimate Coder's Assistant

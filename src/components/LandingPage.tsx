@@ -5,12 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CodeXml, Cpu, Languages, Zap, Linkedin, Github } from "lucide-react";
 import Image from "next/image";
 import type { FC } from "react";
+import Link from "next/link";
 
-interface LandingPageProps {
-  onGetStartedClick: () => void;
-}
-
-const LandingPage: FC<LandingPageProps> = ({ onGetStartedClick }) => {
+const LandingPage: FC = () => {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -43,11 +40,11 @@ const LandingPage: FC<LandingPageProps> = ({ onGetStartedClick }) => {
               Explain, Debug, and Optimize your code in your language, your style.
             </p>
             <Button
+              asChild
               size="lg"
-              onClick={onGetStartedClick}
               className="bg-gradient-to-r from-purple-500 to-blue-500 text-white font-bold text-lg px-8 py-6 rounded-full shadow-lg hover:scale-105 transition-transform duration-300"
             >
-              Get Started
+              <Link href="/assistant">Get Started</Link>
             </Button>
             <div className="mt-16">
               <Image
