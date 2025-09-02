@@ -58,10 +58,10 @@ const prompt = ai.definePrompt({
 
 Your task is to:
 1. Identify and correct any errors in the code.
-2. Identify the line number of the error in the original code.
-3. Provide an explanation of the error and the fix in {{language}} in a very casual, daily-life tone, like friends talking, not formal. Make sure to mention the line number where the error occurred.
+2. **Crucially, you must identify the line number of the error in the original code and set the 'errorLine' field in your response.** This is very important.
+3. Provide an explanation of the error and the fix in {{language}} in a very casual, daily-life tone, like friends talking, not formal. Make sure to mention the line number where the error occurred in your explanation.
 
-You must use the testCode tool to test the code and check for errors before attempting to fix it.
+You can use the testCode tool to test the code and check for errors before attempting to fix it.
 
 Code:
 \`\`\`
